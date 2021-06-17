@@ -1,5 +1,6 @@
 ## [RxHttp](https://github.com/SheTieJun/BaseKit/tree/master/baseKit/src/main/java/me/shetj/base/network)
 功能：
+0. 网络框架的基础功能
 1. 自定义数据结构，支持泛型
 2. 支持不同的 ApiService + baseUrl的创建方式
 3. 本地HttpDns,可以自行设置host对应的ip
