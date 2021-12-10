@@ -18,7 +18,7 @@ KeyboardUtil.showSoftKeyboard(activity)
 ```
 
 # WindowInsetsControllerCompat 
-#### [WindowInsetsControllerCompat使用](https://blog.csdn.net/StjunF/article/details/121840122)
+[WindowInsetsControllerCompat使用](https://blog.csdn.net/StjunF/article/details/121840122)
 这里讲到的是：
 ```kotlin
 WindowInsetsCompat.Type.ime() //键盘
