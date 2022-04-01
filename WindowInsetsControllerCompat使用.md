@@ -119,6 +119,16 @@ ViewCompat.getWindowInsetsController(activity.window.decorView)?.hide(WindowInse
 ```
 ## 其他
 ```kotlin
+
+val FragmentActivity.windowInsetsCompat: WindowInsetsCompat?
+    get() = ViewCompat.getRootWindowInsets(findViewById<FrameLayout>(android.R.id.content))
+
+
+val Fragment.windowInsetsCompat: WindowInsetsCompat?
+    get() = kotlin.runCatching { ViewCompat.getRootWindowInsets(requireActivity().findViewById<FrameLayout>(android.R.id.content)) }
+        .getOrNull()
+
+
 /**
  * 是否具有 hasNavigationBars()
  */
@@ -129,23 +139,30 @@ fun FragmentActivity.hasNavigationBars(): Boolean {
 }
 
 /**
-* 获取NavigationBar高度
-*/
+ * 获取NavigationBarsHeight
+ */
 fun FragmentActivity.getNavigationBarsHeight(): Int {
     val windowInsetsCompat = windowInsetsCompat ?: return 0
     return windowInsetsCompat.getInsets(Type.navigationBars()).bottom
 }
 
 /**
-* 获取StatusBar高度
-*/
+ * 获取StatusBarsHeight
+ */
 fun FragmentActivity.getStatusBarsHeight(): Int {
     val windowInsetsCompat = windowInsetsCompat ?: return 0
     return windowInsetsCompat.getInsets(Type.statusBars()).top
 }
 
-fun Activity.hideNavigationBars() {
-    ViewCompat.getWindowInsetsController(window.decorView)?.hide(Type.navigationBars())
+/**
+ * 隐藏导航栏
+ */
+fun FragmentActivity.hideNavigationBars() {
+    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+        controller.hide(Type.navigationBars())
+        controller.systemBarsBehavior =
+            WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+    }
 }
 
 /**
@@ -155,7 +172,7 @@ fun Activity.hideNavigationBars() {
 fun Activity.hideSystemUI() {
     //decorFitsSystemWindows 表示是否沉浸，false 表示沉浸，true表示不沉浸
     WindowCompat.setDecorFitsSystemWindows(window, false)
-    ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
         controller.hide(Type.systemBars())
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -167,7 +184,7 @@ fun Activity.hideSystemUI() {
  */
 fun Activity.showSystemUI() {
     WindowCompat.setDecorFitsSystemWindows(window, true)
-    ViewCompat.getWindowInsetsController(window.decorView)
+    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))
         ?.show(Type.systemBars())
 }
 
@@ -179,7 +196,7 @@ fun Activity.setAppearance(
     @ColorInt color: Int = Color.TRANSPARENT
 ) {
     updateSystemUIColor(color)
-    ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
         controller.isAppearanceLightStatusBars = isBlack
         controller.isAppearanceLightNavigationBars = isBlack
     }
