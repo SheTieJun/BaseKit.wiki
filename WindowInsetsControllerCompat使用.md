@@ -29,7 +29,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
   }
   
   //设置沉浸后专栏栏和导航字体的颜色，
-  ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+  ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
                 controller.isAppearanceLightStatusBars = isBlack
                 controller.isAppearanceLightNavigationBars = isBlack
   }
@@ -42,7 +42,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ```Kotlin
  fun Activity.hideSystemUI() {
      WindowCompat.setDecorFitsSystemWindows(window, false)
-     ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+     ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
          controller.hide(WindowInsetsCompat.Type.systemBars())
          controller.systemBarsBehavior =
                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -54,7 +54,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ```Kotlin
   fun Activity.showSystemUI() {
       WindowCompat.setDecorFitsSystemWindows(window, true)			
-	  	ViewCompat.getWindowInsetsController(window.decorView)?.show(WindowInsetsCompat.Type.systemBars())
+	  	ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.show(WindowInsetsCompat.Type.systemBars())
  }
 ```
 
@@ -64,14 +64,14 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 1. 显示状态栏,字体黑色
 ```kotlin
  window.statusBarColor = Color.TRANSPARENT //设置底色
-ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
          controller.show(WindowInsetsCompat.Type.statusBars())
           controller.isAppearanceLightStatusBars = true//true字体黑色,false白色
 }
 ```
 2. 关闭状态栏
 ```kotlin
-ViewCompat.getWindowInsetsController(activity.window.decorView)?.hide(WindowInsetsCompat.Type.statusBars())
+ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))?.hide(WindowInsetsCompat.Type.statusBars())
 ```
 3. 显示导航栏
 ```kotlin
@@ -82,7 +82,7 @@ ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
 ```
 3. 隐藏导航栏
 ```kotlin
-ViewCompat.getWindowInsetsController(activity.window.decorView)?.hide(WindowInsetsCompat.Type.navigationBars())
+ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))?.hide(WindowInsetsCompat.Type.navigationBars())
 ```
 ## 二、键盘操作
 
@@ -90,13 +90,13 @@ ViewCompat.getWindowInsetsController(activity.window.decorView)?.hide(WindowInse
 ```kotlin
    @JvmStatic
    fun hideSoftKeyboard(activity: Activity) {
-        ViewCompat.getWindowInsetsController(activity.window.decorView)
+        ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))
                 ?.hide(WindowInsetsCompat.Type.ime())
     }
 
     @JvmStatic
     fun showSoftKeyboard(activity: Activity) {
-        ViewCompat.getWindowInsetsController(activity.window.decorView)
+        ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))
                 ?.show(WindowInsetsCompat.Type.ime())
      }
 ```
