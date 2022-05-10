@@ -10,7 +10,11 @@
 >
 
 > 注意上面提到的windowSplashScreenIconBackground和windowSplashScreenBrandingImage没有，这是与Android12的不同之一。
+
+> 中心图标： 图标内容区域内边距2/3，防止元素被切 品牌名图标: 设计的尺寸比例为：2.5:1
+
 >
+
 ### 如何接入
 #### 1. 设置主题：
 ```xml
