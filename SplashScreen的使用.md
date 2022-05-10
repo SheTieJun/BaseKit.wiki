@@ -7,8 +7,10 @@
 5. 使用 `windowSplashScreenBrandingImage` 设置要显示在启动画面底部的图片。设计准则建议不要使用品牌图片。
 <img width="3620" alt="splash-screen-composition (1)" src="https://user-images.githubusercontent.com/17263560/167583624-8dedcc0d-9329-41e3-8620-6c72002240c8.png">
 
-注意上面提到的windowSplashScreenIconBackground和windowSplashScreenBrandingImage没有，这是与Android12的不同之一。
+>
 
+> 注意上面提到的windowSplashScreenIconBackground和windowSplashScreenBrandingImage没有，这是与Android12的不同之一。
+>
 ### 如何接入
 #### 1. 设置主题：
 ```xml
