@@ -88,5 +88,6 @@ class MainActivity : BaseBindingActivity<MainPresenter, ActivityMainBinding>() {
 图示案例：
 
 <img width="250" alt="test" src="https://user-images.githubusercontent.com/17263560/167761509-f87a2272-a678-4396-8a8a-a4bb7f8d2e81.jpg">
-
+4. You need to use a Theme.AppCompat theme (or descendant) with this activity.
+必须使用`Theme.AppCompat`
 
