@@ -87,7 +87,9 @@ class MainActivity : BaseBindingActivity<MainPresenter, ActivityMainBinding>() {
 ```
 4. You need to use a Theme.AppCompat theme (or descendant) with this activity.
 必须使用`Theme.AppCompat`
-
+```xml 
+<item name="postSplashScreenTheme">@style/Theme.MaterialComponents.DayNight.DarkActionBar</item>
+```
 
 #### 图示案例：
 
