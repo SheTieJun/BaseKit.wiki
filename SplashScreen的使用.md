@@ -24,7 +24,9 @@
         <item name="windowSplashScreenAnimationDuration">500</item>
         <!-- API 31+ specific attributes -->
         <item name="android:windowSplashScreenBrandingImage">@drawable/branding</item>
-        <item name="windowSplashScreenIconBackgroundColor">@color/white</item>
+        
+        <!-- must be set，否则会出现状态异常显示的问题-->
+        <item name="postSplashScreenTheme">@style/BaseTheme.MD3</item>
     </style>
 ```
 #### 2. 在启动页接入
