@@ -25,7 +25,7 @@
         <!-- API 31+ specific attributes -->
         <item name="android:windowSplashScreenBrandingImage">@drawable/branding</item>
         
-        <!-- must be set，否则会出现状态异常显示的问题-->
+        <!-- must be set，设置自己的主题，否则会出现状态栏异常显示的问题，如果你是只有一个界面的话-->
         <item name="postSplashScreenTheme">@style/BaseTheme.MD3</item>
     </style>
 ```
