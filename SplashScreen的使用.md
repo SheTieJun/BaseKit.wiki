@@ -66,14 +66,7 @@ class MainActivity : BaseBindingActivity<MainPresenter, ActivityMainBinding>() {
 ```
 #### 3. 可能遇到的问题
 1. 图片选择，套了多层的图片，可能会有其他问题,动画除外
-2. 因为一些原因需要其他主题兼容
-解决方法：
-```XML
-    <style name="Base.Theme.SplashScreen" parent="android:Theme.DeviceDefault.NoActionBar"/>
-    <style name="Base.Theme.SplashScreen.DayNight" parent="android:Theme.DeviceDefault.NoActionBar"/>
-    <style name="Base.Theme.SplashScreen.Light" parent="android:Theme.DeviceDefault.NoActionBar"/>
-    <style name="Base.v21.Theme.SplashScreen" parent="android:Theme.DeviceDefault.NoActionBar"/>
-```
+
 3. branding 案例：
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
