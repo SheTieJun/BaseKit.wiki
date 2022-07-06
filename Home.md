@@ -12,6 +12,4 @@ Welcome to the BaseKit wiki!
 2. [Kotlin协程+Retrofit下载文件并实现进度监听](https://blog.csdn.net/StjunF/article/details/120909119)
 3. [WindowInsetsControllerCompat使用](https://github.com/SheTieJun/BaseKit/wiki/WindowInsetsControllerCompat%E4%BD%BF%E7%94%A8)
 4. [ActivityResultLauncher使用](https://github.com/SheTieJun/BaseKit/wiki/ActivityResultLauncher%E4%BD%BF%E7%94%A8)
-
-### 目录
-[WindowInsetsControllerCompat](https://github.com/SheTieJun/BaseKit/wiki/WindowInsetsControllerCompat%E4%BD%BF%E7%94%A8)
+5. [SplashScreen的使用](https://github.com/SheTieJun/BaseKit/wiki/SplashScreen%E7%9A%84%E4%BD%BF%E7%94%A8)
