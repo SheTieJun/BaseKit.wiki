@@ -8,6 +8,8 @@ WindowInsetsCompat.Type.navigationBars() //导航栏
 WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ```
 
+基于`androidx.core:core-ktx:1.8.0`
+
 ## 一、状态栏、导航栏相关
 
 ### 1. 沉浸式设置
@@ -29,7 +31,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
   }
   
   //设置沉浸后专栏栏和导航字体的颜色，
-  ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+  WindowCompat.getInsetsController(window,findViewById(android.R.id.content)).let { controller ->
                 controller.isAppearanceLightStatusBars = isBlack
                 controller.isAppearanceLightNavigationBars = isBlack
   }
@@ -42,7 +44,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ```Kotlin
  fun Activity.hideSystemUI() {
      WindowCompat.setDecorFitsSystemWindows(window, false)
-     ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+     WindowCompat.getInsetsController(window,findViewById(android.R.id.content)).let { controller ->
          controller.hide(WindowInsetsCompat.Type.systemBars())
          controller.systemBarsBehavior =
                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -53,36 +55,41 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ### 3. 退出全屏
 ```Kotlin
   fun Activity.showSystemUI() {
-      WindowCompat.setDecorFitsSystemWindows(window, true)			
-	  	ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.show(WindowInsetsCompat.Type.systemBars())
+      WindowCompat.setDecorFitsSystemWindows(window, true)			 
+       WindowCompat.getInsetsController(window,findViewById(android.R.id.content)).show(WindowInsetsCompat.Type.systemBars())
  }
 ```
 
 ### 4.其他
+```kotlin
+val Activity.windowInsetsController: WindowInsetsControllerCompat
+    get() = WindowCompat.getInsetsController(window,findViewById(android.R.id.content))
+```
 状态栏和标题栏都是可以单独控制的
+
 
 1. 显示状态栏,字体黑色
 ```kotlin
  window.statusBarColor = Color.TRANSPARENT //设置底色
-ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+ windowInsetsController?.let { controller ->
          controller.show(WindowInsetsCompat.Type.statusBars())
           controller.isAppearanceLightStatusBars = true//true字体黑色,false白色
 }
 ```
 2. 关闭状态栏
 ```kotlin
-ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))?.hide(WindowInsetsCompat.Type.statusBars())
+windowInsetsController.hide(WindowInsetsCompat.Type.statusBars())
 ```
 3. 显示导航栏
 ```kotlin
-ViewCompat.getWindowInsetsController(window.decorView)?.let { controller ->
+windowInsetsController.let { controller ->
          controller.show(WindowInsetsCompat.Type.navigationBars())
          controller.isAppearanceLightNavigationBars = true//true黑色,false白色
    }
 ```
 3. 隐藏导航栏
 ```kotlin
-ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))?.hide(WindowInsetsCompat.Type.navigationBars())
+windowInsetsController.hide(WindowInsetsCompat.Type.navigationBars())
 ```
 ## 二、键盘操作
 
@@ -90,14 +97,12 @@ ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.
 ```kotlin
    @JvmStatic
    fun hideSoftKeyboard(activity: Activity) {
-        ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))
-                ?.hide(WindowInsetsCompat.Type.ime())
+      windowInsetsController.hide(WindowInsetsCompat.Type.ime())
     }
 
     @JvmStatic
     fun showSoftKeyboard(activity: Activity) {
-        ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.R.id.content))
-                ?.show(WindowInsetsCompat.Type.ime())
+    windowInsetsController.show(WindowInsetsCompat.Type.ime())
      }
 ```
 
@@ -119,16 +124,12 @@ ViewCompat.getWindowInsetsController(activity.findViewById<FrameLayout>(android.
 ```
 ## 其他
 ```kotlin
+val Activity.windowInsets: WindowInsetsCompat?
+    get() = ViewCompat.getRootWindowInsets(findViewById(android.R.id.content))
 
-val FragmentActivity.windowInsetsCompat: WindowInsetsCompat?
-    get() = ViewCompat.getRootWindowInsets(findViewById<FrameLayout>(android.R.id.content))
+```
 
-
-val Fragment.windowInsetsCompat: WindowInsetsCompat?
-    get() = kotlin.runCatching { ViewCompat.getRootWindowInsets(requireActivity().findViewById<FrameLayout>(android.R.id.content)) }
-        .getOrNull()
-
-
+```kotlin
 /**
  * 是否具有 hasNavigationBars()
  */
@@ -158,7 +159,7 @@ fun FragmentActivity.getStatusBarsHeight(): Int {
  * 隐藏导航栏
  */
 fun FragmentActivity.hideNavigationBars() {
-    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+    windowInsetsController.let { controller ->
         controller.hide(Type.navigationBars())
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -172,7 +173,7 @@ fun FragmentActivity.hideNavigationBars() {
 fun Activity.hideSystemUI() {
     //decorFitsSystemWindows 表示是否沉浸，false 表示沉浸，true表示不沉浸
     WindowCompat.setDecorFitsSystemWindows(window, false)
-    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+   windowInsetsController.let { controller ->
         controller.hide(Type.systemBars())
         controller.systemBarsBehavior =
             WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
@@ -184,8 +185,7 @@ fun Activity.hideSystemUI() {
  */
 fun Activity.showSystemUI() {
     WindowCompat.setDecorFitsSystemWindows(window, true)
-    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))
-        ?.show(Type.systemBars())
+    windowInsetsController.show(Type.systemBars())
 }
 
 /**
@@ -196,7 +196,7 @@ fun Activity.setAppearance(
     @ColorInt color: Int = Color.TRANSPARENT
 ) {
     updateSystemUIColor(color)
-    ViewCompat.getWindowInsetsController(findViewById<FrameLayout>(android.R.id.content))?.let { controller ->
+    windowInsetsController.let { controller ->
         controller.isAppearanceLightStatusBars = isBlack
         controller.isAppearanceLightNavigationBars = isBlack
     }
