@@ -63,7 +63,7 @@ WindowInsetsCompat.Type.systemBars()  //状态栏、导航栏和标题栏
 ### 4.其他
 ```kotlin
 val Activity.windowInsetsController: WindowInsetsControllerCompat
-    get() = WindowCompat.getInsetsController(window,findViewById(android.R.id.content))
+    get() = WindowCompat.getInsetsController(window, findViewById(android.R.id.content))
 ```
 状态栏和标题栏都是可以单独控制的
 
@@ -126,6 +126,10 @@ windowInsetsController.hide(WindowInsetsCompat.Type.navigationBars())
 ```kotlin
 val Activity.windowInsets: WindowInsetsCompat?
     get() = ViewCompat.getRootWindowInsets(findViewById(android.R.id.content))
+
+val Activity.windowInsetsController: WindowInsetsControllerCompat
+    get() = WindowCompat.getInsetsController(window, findViewById(android.R.id.content))
+
 
 ```
 
