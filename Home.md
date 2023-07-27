@@ -13,3 +13,4 @@ Welcome to the BaseKit wiki!
 3. [WindowInsetsControllerCompat使用](https://github.com/SheTieJun/BaseKit/wiki/WindowInsetsControllerCompat%E4%BD%BF%E7%94%A8)
 4. [ActivityResultLauncher使用](https://github.com/SheTieJun/BaseKit/wiki/ActivityResultLauncher%E4%BD%BF%E7%94%A8)
 5. [SplashScreen的使用](https://github.com/SheTieJun/BaseKit/wiki/SplashScreen%E7%9A%84%E4%BD%BF%E7%94%A8)
+6. [主题切换](https://github.com/SheTieJun/BaseKit/wiki/MDThemeKit-%EF%BC%9A%E4%B8%BB%E9%A2%98%E5%88%87%E6%8D%A2%E5%B7%A5%E5%85%B7%E7%B1%BB)
