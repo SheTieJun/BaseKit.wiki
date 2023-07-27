@@ -24,7 +24,7 @@ MDThemeKit.startInit(context, listOf(
 ```
 #### 2. 快速使用1：展示切换弹窗 👍 
 ```kotlin
-MD3ThemeKit.showChangeThemeDialog(fragmentActivity)
+MDThemeKit.showChangeThemeDialog(fragmentActivity)
 ```
 #### 2. 快速使用2：代码直接设置 
 ```kotlin
