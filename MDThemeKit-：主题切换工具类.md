@@ -6,11 +6,13 @@
 比如：
 - [MD3 Color Roles](https://m3.material.io/styles/color/the-color-system/color-roles)
 
+- 示例：[themes_green.xml](https://github.com/SheTieJun/BaseKit/blob/master/app/src/main/res/values/themes_green.xml) : R.style.Base_Theme_LF_Green
+
 如果你使用上面的颜色标准进行设计APP,后面想要切换主题，那么就可以使用这个工具类进行切换
 
 
 ### 2. 使用
-#### 1. 初始化
+#### 1. 初始化 👍 
 ```kotlin
 MDThemeKit.startInit(context, listOf(
     ThemeBean(R.style.BaseTheme_MD3, "默认主题-跟随系统"),
@@ -20,11 +22,11 @@ MDThemeKit.startInit(context, listOf(
     ThemeBean(R.style.Base_Theme_LF_RED, "红红火火(RED)", AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY),
 ))
 ```
-#### 2. 快速使用1：使用自带的主题切换弹窗显示
+#### 2. 快速使用1：使用自带的主题切换弹窗显示 👍 
 ```kotlin
 MD3ThemeKit.showChangeThemeDialog(fragmentActivity)
 ```
-#### 2. 快速使用2：代码直接设置
+#### 2. 快速使用2：代码直接设置 
 ```kotlin
 fun updateTheme(theme: ThemeBean) 
 fun updateThemeByType(@StyleRes style: Int, name: String,@NightMode nightMode: Int = AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY)
