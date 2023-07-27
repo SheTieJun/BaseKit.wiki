@@ -22,7 +22,7 @@ MDThemeKit.startInit(context, listOf(
     ThemeBean(R.style.Base_Theme_LF_RED, "红红火火(RED)", AppCompatDelegate.MODE_NIGHT_AUTO_BATTERY),
 ))
 ```
-#### 2. 快速使用1：使用自带的主题切换弹窗显示 👍 
+#### 2. 快速使用1：展示切换弹窗 👍 
 ```kotlin
 MD3ThemeKit.showChangeThemeDialog(fragmentActivity)
 ```
