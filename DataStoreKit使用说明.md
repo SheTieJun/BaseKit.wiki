@@ -1,10 +1,14 @@
 ## DataStoreKit
 
+> tip: 更新的时候是全量的，所以如果数据是大量的情况下，请不要使用这个保存数据，大量数据就应该是使用数据库
+
 基于：
 
 ```
 'androidx.datastore:datastore-preferences:1.0.0'
 ```
+
+
 
 ### 创建
 
