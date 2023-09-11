@@ -3,6 +3,10 @@
 ### 1. 介绍
 基于material - MD的颜色系统做主题切换
 
+效果如下：
+
+![news2](https://github.com/SheTieJun/BaseKit/assets/17263560/a6541f7f-788d-43c4-a337-d9442b91cbb8)
+
 比如：
 - [MD3 Color Roles](https://m3.material.io/styles/color/the-color-system/color-roles)
 
