@@ -69,6 +69,11 @@ launch {
 }
 ```
 
+### 转成liveDate
+```
+defDataStore.get("table_split", defaultValue = false).asLiveData()
+```
+
 #### 阻塞调用【非常规调用】
 ```kotlin
 dataStoreKit.clearBlock()
