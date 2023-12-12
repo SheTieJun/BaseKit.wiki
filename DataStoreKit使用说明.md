@@ -69,7 +69,7 @@ launch {
 }
 ```
 
-### 转成liveDate
+### 直接转成LiveDate
 ```
 defDataStore.get("table_split", defaultValue = false).asLiveData()
 ```
