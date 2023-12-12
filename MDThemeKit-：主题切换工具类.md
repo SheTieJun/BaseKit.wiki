@@ -1,4 +1,4 @@
-## 主题切换工具类 MD3ThemeKit
+## 主题切换工具类 MDThemeKit 
 
 ### 1. 介绍
 基于material - MD的颜色系统做主题切换
