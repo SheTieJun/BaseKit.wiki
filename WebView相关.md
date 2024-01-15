@@ -126,11 +126,36 @@ WebViewClient 是一个抽象基类，它的实例可以被传递给 WebView.set
 3. `setAppCachePath(String appCachePath)`: 设置应用缓存的路径。这个路径必须是可以让应用读写的。
 4. `setAppCacheMaxSize(long appCacheMaxSize)`: 设置应用缓存的最大大小。
 5. `setDatabaseEnabled(boolean enabled)`: 设置 WebView 是否启用数据库存储 API。默认值为 `false`。
-6. `setDomStorageEnabled(boolean enabled)`: 设置 WebView 是否启用 DOM 存储 API。默认值为 `false`。
+6. `setDomStorageEnabled(boolean enabled)`: 设置 WebView 是否启用 DOM 存储 API。默认值为 `false`，`true`可以使用 sessionStorage 和 localStorage 对象来存储和检索数据。。
 
-
-
-在上述代码中，我们首先获取了 WebView 的 `WebSettings` 实例，然后设置了各种 WebView 的设置。
+```Kotlin
+  //设置Cookie
+  fun setCookie(map: MutableMap<String, String>) {
+        val cookieManager: CookieManager = CookieManager.getInstance()
+        cookieManager.setAcceptCookie(true)
+        map.onEach { entry ->
+            cookieManager.setCookie(entry.key, entry.value)
+        }
+        cookieManager.flush()
+    }
+    /**
+     * 给设置localStorage 设置数据
+     */
+    fun setLocalStorage(itmes: Map<String, String>) {
+        val jsonBuf = StringBuilder()
+        for (key in itmes.keys) {
+            if (isNotEmpty(itmes[key])) {
+                jsonBuf.append("localStorage.setItem('key', '")
+                    .append(itmes[key])
+                    .append("');")
+            }
+        }
+        val info = jsonBuf.toString()
+        if (isNotEmpty(info)) {
+            webView.evaluateJavascript(info, null)
+        }
+    }
+```
 
 ### 五、WebView和Native交互
 WebView 和 Native 交互主要有两种方式：JavaScriptInterface 和 WebView.evaluateJavascript。
