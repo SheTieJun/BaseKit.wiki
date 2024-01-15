@@ -15,3 +15,4 @@ Welcome to the BaseKit wiki!
 5. [SplashScreen的使用](https://github.com/SheTieJun/BaseKit/wiki/SplashScreen%E7%9A%84%E4%BD%BF%E7%94%A8)
 6. [MDThemeKit 主题切换](https://github.com/SheTieJun/BaseKit/wiki/MDThemeKit-%EF%BC%9A%E4%B8%BB%E9%A2%98%E5%88%87%E6%8D%A2%E5%B7%A5%E5%85%B7%E7%B1%BB)
 7. [哀悼模式：灰色主题](https://github.com/SheTieJun/BaseKit/wiki/%E9%BB%91%E7%99%BD%E5%8C%96%E4%B8%BB%E9%A2%98%E5%AE%9E%E7%8E%B0)
+8. [WebView](https://github.com/SheTieJun/BaseKit/wiki/WebView%E7%9B%B8%E5%85%B3)
