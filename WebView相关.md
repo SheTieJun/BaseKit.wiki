@@ -19,6 +19,45 @@ WebChromeClient 是一个抽象基类，它的实例可以被传递给 WebView.s
 **2.3 WebChromeClient-权限相关**
 - `onPermissionRequest(PermissionRequest request)`: 当网页请求一个权限时调用，例如摄像头、麦克风等。你可以在这个方法中处理权限请求。
 - `onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback callback)`: 当网页请求获取地理位置权限时调用。origin参数是请求权限的网页的源，callback参数是用于设置权限的回调。
+```kotlin
+     override fun onPermissionRequest(request: PermissionRequest?) {
+                    "onPermissionRequest".logD(WEB_TAG)
+                    try {
+                        request?.let {
+                            kotlin.runCatching {
+                                if (isVideo(request.resources)) {
+                                    startRequestPermissions(permissions = arrayOf(permission.CAMERA, permission.RECORD_AUDIO)) {
+                                        if (it.filter { !it.value }.isEmpty()) {
+                                            request.grant(request.resources)
+                                            request.origin
+                                        }
+                                    }
+                                } else if (isOnlyAudio(request.resources)) {
+                                    startRequestPermission(permission = permission.RECORD_AUDIO) {
+                                        if (it) {
+                                            request.grant(request.resources)
+                                            request.origin
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }catch (e :Exception){
+                        e.message.logE(WEB_TAG)
+                    }
+                }
+
+                private fun isVideo(resources: Array<String>): Boolean {
+                    val strings = listOf(*resources)
+                    return strings.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
+                }
+
+                private fun isOnlyAudio(resources: Array<String>): Boolean {
+                    val strings = listOf(*resources)
+                    return !strings.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE) && strings.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
+                }
+            }
+```
 
 **2.4 WebChromeClient-文件处理**
 - `onShowFileChooser(WebView webView, ValueCallback<Uri[]> filePathCallback, FileChooserParams fileChooserParams)`: 当网页需要用户选择文件时调用，例如HTML的<input type="file">元素被点击时。你可以在这个方法中打开一个文件选择器，并将用户选择的文件的URI通过filePathCallback返回。  
