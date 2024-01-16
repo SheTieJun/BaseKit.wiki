@@ -3,6 +3,9 @@
 ```kotlin
 WebView.setWebContentsDebuggingEnabled(true)
 ```
+ [调试界面](chrome://inspect/#devices) **chrome://inspect/#devices**
+
+![image](https://github.com/SheTieJun/BaseKit/assets/17263560/7e24263a-74ca-4077-9ff0-50600eba1ffa)
 
 ### 二、WebChromeClient
 
