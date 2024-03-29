@@ -3,6 +3,9 @@
 ### 1. 介绍
 基于material - MD的颜色系统做主题切换
 
+可以使用下面的工具进行生成主题
+https://www.figma.com/community/plugin/1034969338659738588
+
 效果如下：
 
 ![news2](https://github.com/SheTieJun/BaseKit/assets/17263560/a6541f7f-788d-43c4-a337-d9442b91cbb8)
